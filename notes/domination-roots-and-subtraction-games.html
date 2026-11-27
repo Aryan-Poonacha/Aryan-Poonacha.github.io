@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Two small results: a domination root at −10, and Manabe's subtraction games — Aryan Poonacha</title>
+  <meta name="description" content="−10 is a root of a domination polynomial, and Manabe's Conjecture 52 holds for b ≤ 2a and b ≤ 250. What the questions are, what is new, and how to verify it." />
+  <meta name="author" content="Aryan Poonacha" />
+  <link rel="canonical" href="https://aryan-poonacha.github.io/notes/domination-roots-and-subtraction-games.html" />
+  <link rel="icon" type="image/x-icon" href="../assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/site.css" />
+  <style>
+    .note pre { background: var(--raised); border: 1px solid var(--rule); padding: 14px 16px; overflow-x: auto; margin: 16px 0; font-family: var(--mono); font-size: 0.86em; line-height: 1.5; }
+    .note pre code { background: none; padding: 0; }
+    .note .eq { font-family: var(--mono); font-size: 0.94em; margin: 16px 0; color: var(--text); }
+  </style>
+</head>
+<body>
+<main class="page note">
+  <a class="links back" href="../">← Aryan Poonacha</a>
+
+  <h1>Two small results: a domination root at −10, and Manabe's subtraction games</h1>
+  <p class="meta">27 November 2026 · about 5 minutes · <a href="https://github.com/Aryan-Poonacha/math-findings">GitHub</a> · <a href="https://doi.org/10.5281/zenodo.24606431">doi:10.5281/zenodo.24606431</a></p>
+
+  <p>Today I'm publishing two short notes in combinatorics, each on a question posed this year, each with a complete proof and a script that recomputes every computer-checked number. Papers, data and logs live at <a href="https://github.com/Aryan-Poonacha/math-findings">github.com/Aryan-Poonacha/math-findings</a> and are archived at <a href="https://doi.org/10.5281/zenodo.24606431">doi:10.5281/zenodo.24606431</a>.</p>
+
+  <h2>1. Domination roots</h2>
+
+  <p>A set of vertices in a graph <em>dominates</em> it if every vertex is in the set or next to something in it. Think of guards who can see one step away.</p>
+
+  <p>Take the path on three vertices, 1 – 2 – 3. The dominating sets are {2}; {1,2}, {2,3}, {1,3}; and {1,2,3}. The <em>domination polynomial</em> counts them by size:</p>
+
+  <p class="eq">D(P₃, x) = x³ + 3x² + x.</p>
+
+  <p>Plug in x = 1 and you get 5, the number of dominating sets. Its roots are 0 and (−3 ± √5)/2, so no negative integers here. A single edge gives x² + 2x, which has the root −2.</p>
+
+  <p>For years 0 and −2 were the only known integer roots, and that was conjectured to be all. Odd integers are ruled out for a clean reason: Brouwer, Csorba and Schrijver proved every graph has an odd number of dominating sets, and plugging in an odd number gives the same parity as plugging in 1. In July 2026 Saeid Alikhani and Max Griswold found a 33-vertex graph with root −4 and asked which other negative integers occur and how small such a graph can be. Answers came quickly: smaller −4 graphs from Vladimir Reshetnikov (30 vertices), the Omega Institute (21) and MathArena (15), infinite families from Haobo Ma and Wenlin Zhang, and graphs with roots −6 and −8 from MathArena. Reshetnikov asked whether −8 or −10 can be a root of a graph with only two independent cycles. On 21 November the GitHub user lucasxx16 showed by computer that no graph on 14 or fewer vertices has root −4, so MathArena's 15-vertex graph is the smallest.</p>
+
+  <p><strong>What my note adds (<a href="https://github.com/Aryan-Poonacha/math-findings/blob/main/domination-roots/paper.pdf">PDF</a>):</strong></p>
+  <ul>
+    <li><span>A connected graph on 373 vertices with a simple root at −10. With the results above, the integers in [−11, −1] that are domination roots are exactly −2, −4, −6, −8 and −10.</span></li>
+    <li><span>Joining graphs at their centres multiplies their polynomials, so one connected graph can have the roots −4, −6, −8 and −10 with any multiplicities you choose. MathArena's joins already gave −4, −6 and −8; −10 is the new piece.</span></li>
+  </ul>
+
+  <p>The note also reports its own exhaustive search through 12 vertices, which agrees with lucasxx16's result there.</p>
+
+  <p>The graph uses MathArena's template and search method from −6 and −8: a hub, 22 leaves and 45 small blocks. Splitting dominating sets by whether the hub is in them turns "is −10 a root?" into one equation, 10²¹ times a product of block values equals 9²² times another, so the blocks must make every prime factor balance.</p>
+
+  <h2>2. Three-move subtraction games</h2>
+
+  <p>Two players share a pile of tokens. On your turn you remove 2, 4 or 7 tokens. If you can't move, you lose.</p>
+
+  <p>Work out who wins from each pile size. Piles 0 and 1 are lost for the player to move. Piles 2 to 5 are wins: leave your opponent 0 or 1. Pile 6 is lost: you can only reach 4 or 2, both wins for the other player. Continue and the losing piles are 0, 1, 6, 9, 12, 15, 18, … From 9 on they repeat every 3, but the start doesn't fit.</p>
+
+  <p>Now change 7 to 11. The losing piles come in pairs: 0 and 1, 6 and 7, 13 and 14, 19 and 20, …, and the finer labels (Grundy values) repeat with period 13 from pile 0. That is <em>pure periodicity</em>.</p>
+
+  <p>In September 2026 Hikaru Manabe gave three tests on c mod (a + b) that make the game {a, b, c} purely periodic, for a ≥ 2, gcd(a, b, c) = 1 and c ≠ a + b. His Conjecture 52 says the tests are also necessary.</p>
+
+  <p><strong>What my note adds (<a href="https://github.com/Aryan-Poonacha/math-findings/blob/main/subtraction-games/paper.pdf">PDF</a>):</strong></p>
+  <ul>
+    <li><span>Conjecture 52 holds whenever b ≤ 2a, for every c, by a hand proof. There the tests say: purely periodic exactly when c mod (a + b) is 0 or at least b − a. For {2, 4, c}, that fails exactly when c mod 6 = 1, as for 7, 13, 19. When it fails, three explicit positions rule out every possible period.</span></li>
+    <li><span>With computer assistance, Conjecture 52 holds for every b ≤ 250 and every c. A transfer lemma shows that for large c the positions that matter depend only on c mod (a + b), which leaves a finite check.</span></li>
+  </ul>
+
+  <p>Known before, and credited in the paper: Manabe proved the tests are sufficient; the line b = 2a follows from work of S. Zhang; Yuto Moriwaki ruled out the three candidate periods in this region for a continuous version of the game; Z. Zeng, Xiaojian Zeng, M. Jo, Brink, Yuwen Pan, Cameron Lyons and others found exact patterns for single families, such as {4, 6, 10k+1}, {6, 17, c} and {3, 8, 11k+1}. Manabe's Conjecture 57 was proved by Salem Levinstein and by Haofan Zhang.</p>
+
+  <h2>How to check it</h2>
+
+  <p>Clone the repository and run:</p>
+
+  <pre><code>python3 -B domination-roots/verify.py &amp;&amp; python3 -B subtraction-games/verify.py</code></pre>
+
+  <p>Standard library only, about 10 seconds in total. The scripts recompute everything from the definitions and stop at the first mismatch: the −10 graph two independent ways, small cases of the search, and the game certificates for b ≤ 100. <code>verify.py --full</code> reruns the long parts: the order-12 search (about an hour, needs nauty) and b ≤ 250 (about 70 seconds).</p>
+
+  <h2>What is open</h2>
+  <ul>
+    <li><span>Is −12 a domination root? Is every negative even integer one?</span></li>
+    <li><span>How small can graphs with roots −6, −8 and −10 be? All we know is at least 12 vertices and at most 31, 83 and 373.</span></li>
+    <li><span>Conjecture 52 when b &gt; 2a and b &gt; 250.</span></li>
+  </ul>
+
+  <p class="meta">AI systems were used to help find the constructions and proofs and to run the computations. I verified all arguments and computations and take full responsibility for all content. Corrections welcome: <a href="https://github.com/Aryan-Poonacha/math-findings/issues">open an issue</a>.</p>
+</main>
+</body>
+</html>
